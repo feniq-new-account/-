@@ -12,6 +12,7 @@ description: استوديو الفيديو لعمار — نقطة البداي�
 | `hyperframes` (+ `hyperframes-cli`, `hyperframes-registry`, `media-use`) | فيديو كامل من HTML/GSAP ← MP4: مشاهد، نصوص متحركة، ترجمة، رسوم بيانية، خرائط، 450 بلوك جاهز | ✅ الرندر والـ CLI مجاني (Apache 2.0) |
 | `reverse-engineer-video` (REV) | بياخد رابط فيديو + موضوعك، بيطلّع «مواصفات الأسلوب» وبيبني فيديو جديد بنفس الشكل بالكود (three.js / canvas) | ✅ MIT، كله محلي |
 | `reverse-video` | تفكيك كامل لفيديو أو قناة: السكريبت، الهوك، القصّات، الإيقاع، الألوان، الخطوط، الموسيقا، المؤثرات ← `teardown.md` + `style.json` | ✅ MIT، محلي (نماذج ~3GB أول مرة) |
+| `yt-*` (youtube-agent، 11 مهارة) | شغل القناة حوالين الفيديو: `/yt-script` (هوك مسجّل + سكريبت)، `/yt-package` (عنوان + صورة مصغّرة)، `/yt-seo`، `/yt-chapters`، `/yt-shorts`، `/yt-edit`، `/yt-retention`، `/yt-viral`، `/yt-comment`، `/yt-plan`، `/yt-audit` | ✅ MIT، بايثون بلا مكتبات، بلا API |
 | `style-sampling`, `reverse-any-video` | قوالب جاهزة ونسخ فريم بفريم من HeyGen | ❌ ميزة Pro مدفوعة — لا تستعملها إلا إذا عمار طلب ودفع |
 
 ## الوضع المجاني (الافتراضي، قرار عمار 2026-11-24)
@@ -39,12 +40,12 @@ HyperFrames نفسه مجاني (مفتوح المصدر، والرندر على
 ## الحالة 1: موضوع ← فيديو كامل
 
 1. **الشكل:** إذا عمار ما حدد، افتراضي = عمودي 1080×1920، 45–60 ثانية (Shorts/Reels/TikTok)، عربي RTL. أفقي 1920×1080 بس لليوتيوب الطويل.
-2. **السكريبت:** هوك بأول 2 ثانية (سؤال أو رقم صادم)، جملة لكل مشهد، 140–160 كلمة بالدقيقة، ختام بدعوة. اكتبه بـ `videos/<date>-<slug>/script.md` واعرضه على عمار 🛑 قبل البناء إلا إذا قال «كمّل لحالك».
+2. **السكريبت:** (`/yt-script` بيكتب 5 هوكات وبيسجّلهن بـ `hookscore.py`؛ الهوك المسجّل للإنكليزي، للعربي خد البنية بس) هوك بأول 2 ثانية (سؤال أو رقم صادم)، جملة لكل مشهد، 140–160 كلمة بالدقيقة، ختام بدعوة. اكتبه بـ `videos/<date>-<slug>/script.md` واعرضه على عمار 🛑 قبل البناء إلا إذا قال «كمّل لحالك».
 3. **الصوت:** `edge-tts` ببلاش وفيه أصوات سورية: `ar-SY-LaithNeural` (رجل؛ بـ tts.py: `python scripts/tts.py script.json out ar-SY-LaithNeural`)، `ar-SY-AmanyNeural` (امرأة). عبر `reverse-engineer-video/scripts/tts.py` أو مباشرة `.venv/bin/edge-tts`. للإنكليزي: `npx hyperframes tts` (Kokoro محلي). خد توقيت الكلمات وركّب المشاهد عليه.
 4. **البناء:** `/hyperframes`: `npx hyperframes init videos/<date>-<slug> --skip-skills --skill=hyperframes`، مشهد لكل جملة بـ `compositions/`، دوّر بـ `hyperframes-registry` قبل ما تبني أي عنصر بإيدك. الخطوط العربية تكون ملفات بـ `assets/fonts/` (Cairo، Tajawal، IBM Plex Sans Arabic من Google Fonts).
 5. **الفحص:** `npx hyperframes check --json` ← صلّح كل خطأ، بعدين `snapshot` وشوف الفريمات بعينك.
 6. **الرندر:** `npx hyperframes render --quality draft -o draft.mp4` للتجربة، و`--quality delivery -o final.mp4` للنهائي. تأكد بـ `ffprobe` من المدة والقياس، وطلّع فريمات وشوفها.
-7. **التسليم:** ابعت `final.mp4` لعمار بـ SendUserFile (لا ترفعه على git). مع عنوان + وصف + 5 هاشتاغ + فكرة صورة مصغّرة.
+7. **التسليم:** ابعت `final.mp4` لعمار بـ SendUserFile (لا ترفعه على git). مع عنوان + وصف + 5 هاشتاغ + فكرة صورة مصغّرة (`/yt-package` للعنوان والصورة، `/yt-seo` للوصف، `/yt-chapters` للفصول إذا طويل).
 
 ## الحالة 2: رابط يوتيوب/قناة ← فيديو بنفس الأسلوب
 
